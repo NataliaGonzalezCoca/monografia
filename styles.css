@@ -6,7 +6,7 @@
   --accent-purple: #6a0d83;
   --text-light: #e0e0e0;
   --text-muted: #a0a0b0;
-
+}
 /* --- SECCIÓN INTRODUCCIÓN --- */
 .intro {
   text-align: center;
@@ -50,6 +50,8 @@ body {
   background-color: rgba(24, 24, 36, 0.98) !important;
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  position: relative; 
+  z-index: 1050;
 }
 
 .navbar-brand, .nav-link, .offcanvas-title {
@@ -57,14 +59,29 @@ body {
   font-weight: 600;
 }
 
+.navbar, .intro {
+  overflow: visible !important;
+}
+
+.offcanvas-body {
+  overflow: visible !important;
+}
+
 .offcanvas {
   background-color: var(--bg-card) !important;
   color: var(--text-light);
 }
 
+.offcanvas-body .dropdown-menu {
+  position: absolute !important;
+  z-index: 1060 !important;
+}
+
 .dropdown-menu {
   background-color: var(--bg-card);
   border: 1px solid var(--accent-gold);
+  position: fixed !important;
+  z-index: 99999 !important;
 }
 
 .dropdown-item {
@@ -93,7 +110,6 @@ body {
   max-width: 700px;
   margin: 2rem auto 4rem auto;
   border-radius: 12px;
-  overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
   border: 1px solid rgba(212, 175, 55, 0.3);
 }
